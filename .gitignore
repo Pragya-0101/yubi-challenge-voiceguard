@@ -1,0 +1,25 @@
+# secrets
+.env
+*.key
+
+yubivenv
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# generated (keep reports/.gitkeep, data/*.jsonl and data/judge_cache.json committed on purpose)
+reports/*
+!reports/.gitkeep
+*.tmpyubivenv/

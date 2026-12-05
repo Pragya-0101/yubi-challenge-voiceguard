@@ -1,0 +1,1 @@
+"""VoiceGuard: continuous safety and invariant auditing for autonomous voice agents."""
