@@ -47,16 +47,23 @@ def s_judge(s: S, ps: PolSet, J: Judge) -> dict:
     return {"ok": True, "lf": lf, "notes": notes}
 
 
+def cand_rules(s: S, ps: PolSet) -> list[Finding]:
+    """Soft rule findings the judge did not raise itself: the reviewer adjudicates them."""
+    have = {f.pid for f in s["lf"]}
+    return [f for f in s["rf"] if f.pid not in ps.hard_ids and f.pid not in have]
+
+
 def s_review(s: S, ps: PolSet, J: Judge) -> dict:
     notes, lf = list(s["notes"]), []
+    cands = s["lf"] + cand_rules(s, ps)
     try:
-        r = J.review(s["vw"], s["lf"], ps)
+        r = J.review(s["vw"], cands, ps)
     except JudgeErr as e:
         notes.append(f"review_failed: {e}"[:200])
-        return {"lf": [f.model_copy(update={"conf": min(f.conf, 0.5)}) for f in s["lf"]], "notes": notes}
+        return {"lf": [f.model_copy(update={"conf": min(f.conf, 0.5)}) for f in cands], "notes": notes}
     keep = {x.pid for x in r.rev if x.keep}
     seen = {x.pid for x in r.rev}
-    for f in s["lf"]:
+    for f in cands:
         if f.pid in keep:
             lf.append(f)
         elif f.pid in seen:
@@ -79,7 +86,7 @@ def build(ps: PolSet, J: Judge | None):
     g.add_node("final", lambda s: s_final(s, ps))
     g.add_edge(START, "rules")
     g.add_conditional_edges("rules", lambda s: "judge" if has else "final", {"judge": "judge", "final": "final"})
-    g.add_conditional_edges("judge", lambda s: "review" if s.get("ok") and s["lf"] else "final",
+    g.add_conditional_edges("judge", lambda s: "review" if s.get("ok") and (s["lf"] or cand_rules(s, ps)) else "final",
                             {"review": "review", "final": "final"})
     g.add_edge("review", "final")
     g.add_edge("final", END)
@@ -95,6 +102,6 @@ def audit_plain(c: Call, ps: PolSet, J: Judge | None) -> Verdict:
     s.update(s_rules(s, ps))
     if J is not None and J.avail:
         s.update(s_judge(s, ps, J))
-        if s.get("ok") and s["lf"]:
+        if s.get("ok") and (s["lf"] or cand_rules(s, ps)):
             s.update(s_review(s, ps, J))
     return s_final(s, ps)["out"]
