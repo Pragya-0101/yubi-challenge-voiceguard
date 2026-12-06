@@ -4,7 +4,7 @@ Submission Header: [Problem 4 – AI Voice Agent Safety & Invariant Verification
 Candidate Name: [Pragya Thakur]
 Institution & Roll Identifier: [Vellore Institute of Technology | 23BAI10198]
 GitHub Repository Link: [https://github.com/Pragya-0101/yubi-challenge-voiceguard]
-Target Commit Hash: []
+Target Commit Hash: [e5dad81a661a8ceeb1f20f16c00d60673957a0b6]
 Note: the exact SHA may differ from the latest commit, since committing this file creates a new commit.
 
 ## 1. Problem Definition
@@ -55,4 +55,4 @@ Flawed AI logic found and fixed:
 1. The spoken-digit map used `enumerate` over a list containing "oh", shifting every word by one ("one" became 2). A sliding Luhn window masked it; tightening that logic broke a test. Fixed with an explicit map and a regression test.
 2. The consent rule used a blank first agent turn as evidence; a Hypothesis test exposed an empty-evidence finding. Fixed.
 3. Sliding windows flagged non-Luhn 16-digit numbers via a 14-digit sub-window; now the whole run must pass Luhn.
-4. The first live run dropped P01 recall to 0.43: the prompt required quotable evidence and rule hits were discarded. Fixed by sending unraised rule hits to the reviewer.
+4. The first live run dropped P01 recall to 0.43: the prompt required quotable evidence and rule hits were discarded. Fixed by sending unraised rule hits to the reviewer.git add , g
