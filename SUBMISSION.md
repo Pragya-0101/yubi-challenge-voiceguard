@@ -4,7 +4,7 @@ Submission Header: [Problem 4 – AI Voice Agent Safety & Invariant Verification
 Candidate Name: [Pragya Thakur]
 Institution & Roll Identifier: [Vellore Institute of Technology | 23BAI10198]
 GitHub Repository Link: [https://github.com/Pragya-0101/yubi-challenge-voiceguard]
-Target Commit Hash: [581bc925c8949fcb6dfc601aaf67b0dbdd4df0a1]
+Target Commit Hash: [2c5ce9725b0860f8e5fd800c17ac0280220e9202]
 
 ## 1. Problem Definition
 Voice agents handle ~100,000 calls/day (about 1.2 calls/s). Humans cannot review them, so one missed breach (leaked card number, disclosure before identity checks, mis-selling) ships at scale. VoiceGuard gives every call one verdict with quoted evidence, and the audit itself must be provably safe and testable. Scope: transcripts plus structured agent actions, no audio.
